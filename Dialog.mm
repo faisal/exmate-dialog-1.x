@@ -421,7 +421,11 @@ static NSUInteger sNextWindowControllerToken = 1;
 @end
 
 @interface Dialog : NSObject <TextMateDialogServerProtocol>
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+// TODO: Migrate NSConnection IPC to NSXPCConnection (fundamental architecture change)
 @property (nonatomic) NSConnection* connection;
+#pragma clang diagnostic pop
 - (id)initWithPlugInController:(id <TMPlugInController>)aController;
 @end
 
@@ -431,6 +435,8 @@ static NSUInteger sNextWindowControllerToken = 1;
 	NSApp = NSApplication.sharedApplication;
 	if(self = [super init])
 	{
+#pragma clang diagnostic push
+		#pragma clang diagnostic ignored "-Wdeprecated-declarations"
 		_connection = [NSConnection new];
 		[_connection setRootObject:self];
 
@@ -441,6 +447,7 @@ static NSUInteger sNextWindowControllerToken = 1;
 
 		if(NSString* path = [[NSBundle bundleForClass:[self class]] pathForResource:@"tm_dialog" ofType:nil])
 			setenv(getenv("DIALOG") ? "DIALOG_1" : "DIALOG", [path UTF8String], 1);
+		#pragma clang diagnostic pop
 	}
 	return self;
 }

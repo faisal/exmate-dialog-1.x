@@ -141,7 +141,11 @@ BOOL validate_proxy (id* outProxy)
 		if(char const* var = getenv("DIALOG_1_PORT_NAME"))
 			portName = [NSString stringWithUTF8String:var];
 
+		#pragma clang diagnostic push
+		#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+		// TODO: Migrate NSConnection IPC to NSXPCConnection
 		proxy = [NSConnection rootProxyForConnectionWithRegisteredName:portName host:nil];
+		#pragma clang diagnostic pop
 		[proxy setProtocolForProxy:@protocol(TextMateDialogServerProtocol)];
 
 		if([proxy textMateDialogServerProtocolVersion] == TextMateDialogServerProtocolVersion)
